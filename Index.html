@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3f2ee;--panel:#fff;--line:#cfcdc6;--text:#111;--muted:#5a5e62;--accent:#d63f08;--on:#fff;--sans:'Space Grotesk',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace}
+:root{--bg:#0c0c0d;--panel:#1a1b1d;--line:#3a3d40;--text:#f2f2f0;--muted:#a3a7ab;--accent:#ff5a1f;--on:#0c0c0d;--sans:'Space Grotesk',system-ui,sans-serif;--mono:'Space Mono',ui-monospace,monospace;color-scheme:dark}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c0c0d;--panel:#1a1b1d;--line:#3a3d40;--text:#f2f2f0;--muted:#a3a7ab;--accent:#ff5a1f;--on:#0c0c0d;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0c0c0d;--panel:#1a1b1d;--line:#3a3d40;--text:#f2f2f0;--muted:#a3a7ab;--accent:#ff5a1f;--on:#0c0c0d;color-scheme:dark}
 *{box-sizing:border-box}
@@ -124,6 +124,16 @@ a.btn.wa{width:100%}
  .pd .note{display:none}
 }
 @media(max-width:380px){.actions .btn{flex:1 1 100%}}
+
+/* Ajustes de visualización móvil */
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
+.grid>li{min-width:0;width:100%}
+.card{width:100%;min-width:0}
+.poster{display:block;width:100%;aspect-ratio:3/4;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.poster img{display:block;width:100%;height:100%;max-width:none;object-fit:contain;border:0;background:transparent}
+.hero>img{display:block;width:min(100%,440px);height:auto;max-height:none;object-fit:contain;object-position:center;align-self:center}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:860px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -179,7 +189,7 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}pai
 function count(){return cart.reduce(function(s,i){return s+i.qty},0)}
 function total(){return count()*PRICE}
 $('[data-hero]').src=LG[7];
-$('[data-grid]').innerHTML=S.map(function(n,i){return '<li><button class="card" type="button" data-i="'+i+'"><img src="'+SM[i]+'" alt="Lámina '+n+'" loading="lazy" width="480" height="640"><span class="row"><span>'+n+'</span><span class="price">'+ars(PRICE)+'</span></span></button></li>'}).join('');
+$('[data-grid]').innerHTML=S.map(function(n,i){return '<li><button class="card" type="button" data-i="'+i+'"><span class="poster"><img src="'+SM[i]+'" alt="Lámina '+n+'" loading="lazy" width="480" height="640"></span><span class="row"><span>'+n+'</span><span class="price">'+ars(PRICE)+'</span></span></button></li>'}).join('');
 var d=$('#d'),c=$('#c'),cur=0,q=1;
 $('[data-grid]').addEventListener('click',function(e){var b=e.target.closest('[data-i]');if(!b)return;cur=+b.dataset.i;q=1;$('[data-q]').textContent=1;
  $('[data-pi]').src=LG[cur];$('[data-pi]').alt='Lámina '+S[cur];$('[data-pn]').textContent=S[cur];$('[data-pp]').textContent=ars(PRICE)+' ARS';$('[data-add]').textContent='Agregar al carrito';d.showModal()});
